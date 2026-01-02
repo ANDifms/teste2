@@ -1,0 +1,14 @@
+{
+  "name": "Contador de Pontos Vermelhos",
+  "short_name": "Conta Bicho",
+  "start_url": "teste2.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#ff5555",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192"
+    }
+  ]
+}

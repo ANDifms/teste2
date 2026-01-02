@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de Pontos Vermelhos</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #ff5555; }
+    video, canvas, img {
+      width: 90%;
+      max-width: 400px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    button {
+      background: #ff5555;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📸 Conta Bicho</h1>
+  <video id="camera" autoplay playsinline></video>
+  <br>
+  <button id="fotoBtn">Tirar Foto</button>
+  <canvas id="canvas" style="display:none;"></canvas>
+  <h2 id="resultado">Nenhuma análise ainda</h2>
+
+  <script>
+    const video = document.getElementById('camera');
+    const canvas = document.getElementById('canvas');
+    const resultado = document.getElementById('resultado');
+    const btn = document.getElementById('fotoBtn');
+
+    // === 1. Acessar a câmera ===
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+      .then(stream => { video.srcObject = stream; })
+      .catch(err => alert("Erro ao acessar câmera: " + err));
+
+    // === 2. Quando clicar no botão, tira uma foto e analisa ===
+    btn.onclick = () => {
+      const ctx = canvas.getContext('2d');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      let contador = 0;
+
+      // === 3. Analisa cada pixel ===
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+
+        // Detecta tons de vermelho (ajustável)
+        if (r > 130 && g < 80 && b < 80) {
+          contador++;
+        }
+      }
+
+      resultado.innerText = `🔴 Pontos vermelhos detectados: ${contador}`;
+    };
+  </script>
+</body>
+</html>
